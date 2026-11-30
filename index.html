@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- taxcal v2.7 (2026-11-30) — 개인vs법인: "어떤 구조가 유리한가" 결론 박스(최적: 법인+급여만, 전부 꺼낼 때, 배당 2천 분할 팁) / v2.6 꺼내는 비용 박스 금액 줄바꿈 방지 / v2.5 개인vs법인: "대표자 활용 금액" 기준 표시(법인 보관금은 대표 임의 사용 불가로 분리), 법인 돈 꺼내는 비용(B→C) 표시 / v2.4 개인vs법인 카드: A·B·C 테두리 색 구분(파랑·초록·주황) / v2.3 개인vs법인: B안 표현 "유보" → "급여만 (이익은 법인에)" / v2.2 개인vs법인 카드: 유리/불리 금액 붉은색 강조 / v2.1 개인vs법인 표: 줄 간격·세로 정렬 통일 / v2.0 개인vs법인 표: 금액 줄바꿈 방지("이상/이하" 분리), 항목명 열 폭 고정 / v1.9 개인vs법인: 비교 카드 배지를 "개인 대비 ○원 유리/불리"로 표현 / v1.8 개인vs법인: 표준세액공제 반영(사업자 7만·근로자 13만, 소득세법 §59의4⑨) / v1.7 개인vs법인: 세목별 국세·지방소득세 분리 표시, 개인 종소세에 본인 기본공제 150만 반영(법인 측과 동일 조건) / v1.6 개인vs법인: 결과 상단 3안 비교 카드(총부담·실수령·개인 대비 차액, 최저부담 강조) / v1.5 개인vs법인 결과 PDF 저장 버튼, 전 탭 맨위로 가기 버튼 / v1.4 개인vs법인 C열: 배당 종합과세를 종소세 확정신고로 표시(원천징수 기납부·5월 추가납부) / v1.3 개인vs법인: 유보금 전액 배당 시나리오(분리/종합과세·비교과세·Gross-up 10%·배당세액공제) + 보수외소득 2천만 초과 건보료 / v1.2 (2026-10-30) — 증여세 탭: 재산 유형(현금/주택/상가) 선택 시 취득세 합산 총 부담 표시 / v1.1 부담부증여 주택·상가 구분 -->
+<!-- taxcal v2.8 (2026-11-30) — 개인vs법인: 배당 일부(C, 기본 2천만)·전액(D) 구분 4안 비교 / v2.7 개인vs법인: "어떤 구조가 유리한가" 결론 박스(최적: 법인+급여만, 전부 꺼낼 때, 배당 2천 분할 팁) / v2.6 꺼내는 비용 박스 금액 줄바꿈 방지 / v2.5 개인vs법인: "대표자 활용 금액" 기준 표시(법인 보관금은 대표 임의 사용 불가로 분리), 법인 돈 꺼내는 비용(B→C) 표시 / v2.4 개인vs법인 카드: A·B·C 테두리 색 구분(파랑·초록·주황) / v2.3 개인vs법인: B안 표현 "유보" → "급여만 (이익은 법인에)" / v2.2 개인vs법인 카드: 유리/불리 금액 붉은색 강조 / v2.1 개인vs법인 표: 줄 간격·세로 정렬 통일 / v2.0 개인vs법인 표: 금액 줄바꿈 방지("이상/이하" 분리), 항목명 열 폭 고정 / v1.9 개인vs법인: 비교 카드 배지를 "개인 대비 ○원 유리/불리"로 표현 / v1.8 개인vs법인: 표준세액공제 반영(사업자 7만·근로자 13만, 소득세법 §59의4⑨) / v1.7 개인vs법인: 세목별 국세·지방소득세 분리 표시, 개인 종소세에 본인 기본공제 150만 반영(법인 측과 동일 조건) / v1.6 개인vs법인: 결과 상단 3안 비교 카드(총부담·실수령·개인 대비 차액, 최저부담 강조) / v1.5 개인vs법인 결과 PDF 저장 버튼, 전 탭 맨위로 가기 버튼 / v1.4 개인vs법인 C열: 배당 종합과세를 종소세 확정신고로 표시(원천징수 기납부·5월 추가납부) / v1.3 개인vs법인: 유보금 전액 배당 시나리오(분리/종합과세·비교과세·Gross-up 10%·배당세액공제) + 보수외소득 2천만 초과 건보료 / v1.2 (2026-10-30) — 증여세 탭: 재산 유형(현금/주택/상가) 선택 시 취득세 합산 총 부담 표시 / v1.1 부담부증여 주택·상가 구분 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -146,12 +146,19 @@
   .red{ color:#d32f2f; }
   .vs .tile.t-a{ --c:#3f6db3; }
   .vs .tile.t-b{ --c:#0f6656; }
-  .vs .tile.t-c{ --c:#c2700f; }
   .vs .tile{ border:2.5px solid var(--c); }
   .vs .tile .t-name{ color:var(--c); }
   .vs .tile .bar i{ background:var(--c); opacity:.55; }
   .vs .tile.best{ border-color:var(--c); background:var(--c); }
   .vs .tile.best .bar i{ opacity:1; }
+  .vs.vs4{ grid-template-columns:repeat(4,1fr); }
+  .vs .tile.t-c{ --c:#7a4fb3; }
+  .vs .tile.t-d{ --c:#c2700f; }
+  .cmpwrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .cmp.cmp5{ min-width:620px; font-size:12px; }
+  .cmp.cmp5 td:first-child{ width:22%; }
+  @media (max-width:640px){ .vs.vs4{ grid-template-columns:repeat(2,1fr); row-gap:16px; } }
+  @media print{ .cmp.cmp5{ min-width:0; font-size:10.5px; } .vs.vs4{ grid-template-columns:repeat(4,1fr); } }
   .vs .tile.best::before{ content:'최저 부담'; position:absolute; top:-10px; left:50%; transform:translateX(-50%);
     background:var(--navy); color:#fff; font-size:10.5px; font-weight:800; padding:2px 9px; border-radius:999px; white-space:nowrap; }
   @media (max-width:480px){ .vs{ gap:6px; } .vs .tile{ padding:12px 6px; } .vs .tile .t-big{ font-size:15px; } .vs .tile .t-net{ font-size:11px; } }
@@ -443,8 +450,8 @@
         <input type="text" inputmode="numeric" id="x_salary" value="80000000">
       </div>
       <div class="field">
-        <label>배당액 (C열 — 비워두면 법인 세후 유보금 전액 배당 = 법인에 남는 돈 0)</label>
-        <input type="text" inputmode="numeric" id="x_div" value="" placeholder="비우면 전액 배당">
+        <label>일부 배당액 (C안 — 기본 2천만원: 분리과세 한도 / D안은 법인 이익 전액 배당)</label>
+        <input type="text" inputmode="numeric" id="x_div" value="20000000" placeholder="비우면 2천만원">
       </div>
       <div class="checkline"><input type="checkbox" id="x_rental"> 성실신고확인대상 소규모 법인 (부동산임대업 등 — 최저구간 배제, 20%~)</div>
       <div class="note">개인: 마진 전액을 종합소득 과세표준으로 가정 (대표자 본인 급여는 필요경비 불산입). 법인: 대표자 급여는 손금 산입, 급여에는 근로소득공제·본인 기본공제(150만)·근로소득세액공제를 반영한 근로소득세 부과. 2026년 개시 사업연도 법인세율(10~25%) 적용.</div>
@@ -1311,6 +1318,14 @@ function calcOtherIncomeHI(div){
   return excess*HI_RATE*(1+LTC_RATIO);
 }
 
+function divScenario(salary, div, sal, corpTax, ceoHI, corpRetain){
+  const dv = calcSalaryPlusDividend(salary, div);
+  const divHI = calcOtherIncomeHI(div);
+  const nat = dv.mode==='comp' ? dv.national : dv.mode==='sep' ? sal.national + dv.wh : sal.national;
+  const total = corpTax + dv.total + ceoHI + divHI;
+  const net = salary + div - dv.total - ceoHI - divHI;
+  return {div, dv, divHI, nat, total, net, retain: corpRetain - div};
+}
 function renderCompare(){
   const margin = numVal('x_margin');
   const salary = numVal('x_salary');
@@ -1318,148 +1333,136 @@ function renderCompare(){
   const divRaw = document.getElementById('x_div').value.replace(/[^0-9]/g,'');
 
   // A. 개인사업자
-  const soloBase = Math.max(margin - 1500000, 0);              // 본인 기본공제 150만 (B·C 근로소득과 동일 조건)
+  const soloBase = Math.max(margin - 1500000, 0);
   const soloCalc = calcProgressive(soloBase, INCOME_BRACKETS);
-  const soloStd = Math.min(STD_CREDIT_BIZ, soloCalc);                // 표준세액공제 7만 (근로소득 없는 사업자)
+  const soloStd = Math.min(STD_CREDIT_BIZ, soloCalc);
   const soloNational = soloCalc - soloStd;
   const soloTax = soloNational*1.1;
-  const soloHI = margin*HI_RATE*(1+LTC_RATIO);   // 지역가입자 소득분 (재산분 미반영)
+  const soloHI = margin*HI_RATE*(1+LTC_RATIO);
   const soloTotal = soloTax + soloHI;
+  const soloAfter = margin - soloTotal;
 
-  // B. 법인 (유보)
+  // B. 법인 급여만
+  const CB = rental?CORP_BRACKETS_RENTAL:CORP_BRACKETS;
   const corpBase = Math.max(margin - salary, 0);
-  const corpNational = calcProgressive(corpBase, rental?CORP_BRACKETS_RENTAL:CORP_BRACKETS);
+  const corpNational = calcProgressive(corpBase, CB);
   const corpTax = corpNational*1.1;
   const sal = calcSalaryTax(salary);
-  const ceoHI = salary*HI_RATE*(1+LTC_RATIO);    // 직장가입자 본인+회사분 합계
+  const ceoHI = salary*HI_RATE*(1+LTC_RATIO);
   const bTotal = corpTax + sal.total + ceoHI;
-  const corpRetain = Math.max(corpBase - corpTax,0);        // 법인 세후 유보
-
-  // C. 법인 + 배당 (기본: 세후 유보금 전액 배당 → 법인 잔액 0)
-  const div = divRaw==='' ? corpRetain : Math.min(Number(divRaw), corpRetain);
-  const dv = calcSalaryPlusDividend(salary, div);
-  const divHI = calcOtherIncomeHI(div);
-  const cNational = dv.mode==='comp' ? dv.national : dv.mode==='sep' ? sal.national + dv.wh : sal.national;
-  const cTotal = corpTax + dv.total + ceoHI + divHI;
-  const cNet = salary + div - dv.total - ceoHI - divHI;     // 대표 실수령 (급여+배당)
-  const cRetain = corpRetain - div;
-
-  const soloAfter = margin - soloTotal;
+  const corpRetain = Math.max(corpBase - corpTax,0);
   const ceoNet = salary - sal.total - ceoHI;
+
+  // C. 일부 배당 (기본 2천만 = 분리과세 한도) / D. 전액 배당
+  const partWant = divRaw==='' ? FIN_THRESHOLD : Number(divRaw);
+  const C = divScenario(salary, Math.min(partWant, corpRetain), sal, corpTax, ceoHI, corpRetain);
+  const D = divScenario(salary, corpRetain, sal, corpTax, ceoHI, corpRetain);
+
   const overpay = salary>margin;
-  const diffB = soloTotal - bTotal, diffC = soloTotal - cTotal;
-  const verdict = (d)=> d>0 ? `법인이 ${won(d)} 유리` : d<0 ? `개인이 ${won(-d)} 유리` : '차이 없음';
-  const best = Math.min(soloTotal, bTotal, cTotal);
+  const totals = [soloTotal, bTotal, C.total, D.total];
+  const best = Math.min(...totals);
   const w = (v)=> v===best ? ' class="win"' : '';
   const dash = '<td class="dim">—</td>';
   const pct = (t)=> margin>0 ? (t/margin*100).toFixed(1)+'%' : '0.0%';
-  const brInfo = (base, brackets)=>{
-    if(base<=0) return {rate:brackets[0].rate, deduct:0};
-    for(const b of brackets){ if(base<=b.limit) return b; }
-  };
-  const fmla = (base, brackets)=>{
-    const b = brInfo(base, brackets);
-    return `${wonShort(Math.round(base))} × ${(b.rate*100).toLocaleString('ko-KR')}%${b.deduct?` − ${won(b.deduct)}`:''}`;
-  };
+  const sm = (t)=> `<br><span style="font-size:10.5px;">${t}</span>`;
+  const brInfo = (base, brackets)=>{ if(base<=0) return {rate:brackets[0].rate, deduct:0}; for(const b of brackets){ if(base<=b.limit) return b; } };
+  const fmla = (base, brackets)=>{ const b = brInfo(base, brackets); return `${wonShort(Math.round(base))} × ${(b.rate*100).toLocaleString('ko-KR')}%${b.deduct?` − ${won(b.deduct)}`:''}`; };
+  const fk = (n)=> Math.abs(n)>=100000000 ? (n/100000000).toFixed(2).replace(/\.?0+$/,'')+'억' : Math.round(n/10000).toLocaleString('ko-KR')+'만';
   const soloBr = brInfo(soloBase, INCOME_BRACKETS);
-  const corpBr = brInfo(corpBase, rental?CORP_BRACKETS_RENTAL:CORP_BRACKETS);
+  const corpBr = brInfo(corpBase, CB);
   const salBr = brInfo(sal.base, INCOME_BRACKETS);
-  const fullDiv = Math.round(cRetain)===0;
+  const names = ['A. 개인','B. 급여만','C. 일부배당','D. 전액배당'];
+  const subs  = ['개인사업자 종합소득세','법인 · 이익은 법인에',`법인 · 급여 + 배당 ${fk(C.div)}원`,`법인 · 급여 + 배당 ${fk(D.div)}원`];
 
-  // C열 개인소득세 상세
-  let cTaxCell, cTaxRows='';
-  if(dv.mode==='none'){ cTaxCell = won(dv.total); }
-  else if(dv.mode==='sep'){
-    cTaxCell = `${won(dv.total)}<br><span style="font-size:10.5px;">근로 ${won(sal.total)} + 배당 분리과세 ${won(dv.divTax)}</span>`;
-    cTaxRows = `<tr class="sub"><td>배당 과세방식</td>${dash}${dash}<td>2천만 이하 분리과세<br>14% + 지방 1.4% = 15.4%</td></tr>`;
-  } else {
-    const cBr = brInfo(dv.T, INCOME_BRACKETS);
-    cTaxCell = `${won(dv.total)}<br><span style="font-size:10.5px;">종합소득세 (근로+배당 합산)</span>`;
-    cTaxRows = `
-      <tr class="sub"><td>배당 과세방식</td>${dash}${dash}<td><b>2천만 초과 → 종합과세</b><br>근로소득과 합산</td></tr>
-      <tr class="sub"><td>배당가산액 (Gross-up 10%)</td>${dash}${dash}<td>+${won(dv.G)}<br><span style="font-size:10.5px;">(배당 − 2천만) × 10%</span></td></tr>
-      <tr class="sub"><td>종합소득 과세표준</td>${dash}${dash}<td>${won(dv.T)}<br><span style="font-size:10.5px;">근로 ${won(dv.E)} + 배당 ${won(div)} + 가산 ${won(dv.G)} − 150만</span></td></tr>
-      <tr class="sub"><td>① 일반산출 (§62 1호)</td>${dash}${dash}<td>${won(dv.genTax)}<br><span style="font-size:10.5px;">2천만×14% + (과표−2천만) 기본세율</span></td></tr>
-      <tr class="sub"><td>② 비교산출 (§62 2호)</td>${dash}${dash}<td>${won(dv.cmpTax)}<br><span style="font-size:10.5px;">배당×14% + 근로분 기본세율</span></td></tr>
-      <tr class="sub"><td>산출세액 = max(①,②)</td>${dash}${dash}<td>${won(dv.calc)} · 한계 ${(cBr.rate*100)}%</td></tr>
-      <tr class="sub"><td>배당세액공제 (§56)</td>${dash}${dash}<td>−${won(dv.divCredit)}<br><span style="font-size:10.5px;">min(가산액, 산출−비교산출)</span></td></tr>
-      <tr class="sub"><td>근로소득세액공제 (안분)</td>${dash}${dash}<td>−${won(dv.earnCredit)}</td></tr>
-      <tr class="sub"><td>표준세액공제 (근로자)</td>${dash}${dash}<td>−${won(dv.stdCredit)}</td></tr>
-      <tr class="sub"><td>종소세 결정세액 (국세)</td>${dash}${dash}<td>${won(dv.national)}</td></tr>
-      <tr class="sub"><td>기납부: 연말정산 + 배당 원천 14%</td>${dash}${dash}<td>−${won(dv.sal.national)} − ${won(div*0.14)}</td></tr>
-      <tr class="sub"><td><b>5월 종소세 추가납부 (+지방)</b></td>${dash}${dash}<td><b>${won(Math.max(dv.national - dv.sal.national - div*0.14,0)*1.1)}</b></td></tr>`;
-  }
+  // 배당 시나리오별 셀
+  const modeTxt = (s)=> s.dv.mode==='none'?'배당 없음':s.dv.mode==='sep'?'<b>분리과세</b>'+sm('2천만 이하 · 15.4%로 종결'):'<b>종합과세</b>'+sm('2천만 초과 · 근로소득과 합산');
+  const comp = (s, fn)=> s.dv.mode==='comp' ? `<td>${fn(s)}</td>` : dash;
+  const anyComp = C.dv.mode==='comp' || D.dv.mode==='comp';
+  const compRows = !anyComp ? '' : [
+    ['배당가산액 (Gross-up 10%)', s=>`+${won(s.dv.G)}`+sm('(배당 − 2천만) × 10%')],
+    ['종합소득 과세표준', s=>won(s.dv.T)+sm(`근로 ${fk(s.dv.E)} + 배당 ${fk(s.div)} + 가산 ${fk(s.dv.G)} − 150만`)],
+    ['① 일반산출 (§62 1호)', s=>won(s.dv.genTax)+sm('2천만×14% + (과표−2천만) 기본세율')],
+    ['② 비교산출 (§62 2호)', s=>won(s.dv.cmpTax)+sm('배당×14% + 근로분 기본세율')],
+    ['산출세액 = max(①,②)', s=>`${won(s.dv.calc)} · 한계 ${(brInfo(s.dv.T,INCOME_BRACKETS).rate*100)}%`],
+    ['배당세액공제 (§56)', s=>`−${won(s.dv.divCredit)}`+sm('min(가산액, 산출−비교산출)')],
+    ['근로소득세액공제 (안분)', s=>`−${won(s.dv.earnCredit)}`],
+    ['표준세액공제 (근로자)', s=>`−${won(s.dv.stdCredit)}`],
+    ['종소세 결정세액 (국세)', s=>won(s.dv.national)],
+    ['기납부: 연말정산 + 배당 원천 14%', s=>`−${won(s.dv.sal.national)} − ${won(s.div*0.14)}`],
+    ['<b>5월 종소세 추가납부 (+지방)</b>', s=>`<b>${won(Math.max(s.dv.national - s.dv.sal.national - s.div*0.14,0)*1.1)}</b>`],
+  ].map(([lab,fn])=>`<tr class="sub"><td>${lab}</td>${dash}${dash}${comp(C,fn)}${comp(D,fn)}</tr>`).join('');
+  const ceoTaxNote = (s)=> s.dv.mode==='comp'?'종소세(근로+배당)':s.dv.mode==='sep'?'근로세+배당 원천14%':'근로소득세';
+  const hiCell = (s)=> s.divHI>0 ? won(s.divHI)+sm(`(${fk(s.div)} − 2천만) × 7.19% × 1.1314`) : '0원'+sm('보수외소득 2천만 이하');
+  const keepTxt = (r)=> r>0 ? `<div class="t-keep">+ 법인 보관 ${fk(r)}원<br>(대표 임의 사용 불가)</div>` : `<div class="t-keep">법인 보관 0원 (전액 활용)</div>`;
+  const leftPct = (s)=> s.div>0 ? ((s.net-ceoNet)/s.div*100).toFixed(1) : '0.0';
 
   document.getElementById('x_result').innerHTML = `
     <div class="biglabel">총부담 비교 (세금 + 건강보험료, 국민연금 제외)</div>
     ${(()=>{
-      const maxT = Math.max(soloTotal, bTotal, cTotal) || 1;
-      const fk = (n)=> Math.abs(n)>=100000000 ? (n/100000000).toFixed(2).replace(/\.?0+$/,'')+'억' : Math.round(n/10000).toLocaleString('ko-KR')+'만';
-      const tile = (key, name, sub, total, net, netLab, isBase, suffix, extra)=>{
+      const maxT = Math.max(...totals) || 1;
+      const tile = (key, i, total, net, isBase, suffix, extra)=>{
         const d = total - soloTotal;
         const diffHtml = isBase ? '<span class="t-diff base">비교 기준</span>'
           : (d===0 ? '<span class="t-diff base">개인과 동일</span>' : `<span class="t-diff ${d>0?'worse':''}">개인 대비 <b class="red">${fk(Math.abs(d))}원 ${d<0?'유리':'불리'}</b></span>`);
         return `<div class="tile t-${key}${total===best?' best':''}">
-          <div class="t-name">${name}</div><div class="t-sub">${sub}</div>
+          <div class="t-name">${names[i]}</div><div class="t-sub">${subs[i]}</div>
           <div class="t-lab">총 부담</div><div class="t-big">${fk(total)}원${suffix?`<span style="font-size:11px;"> ${suffix}</span>`:''}</div>
           <div class="bar"><i style="width:${Math.max(total/maxT*100,3).toFixed(1)}%"></i></div>
-          <div class="t-lab">${netLab}</div><div class="t-net">${fk(net)}원${isBase?' 이하':''}</div>
+          <div class="t-lab">대표자 활용 금액</div><div class="t-net">${fk(net)}원${isBase?' 이하':''}</div>
           ${extra||''}
           ${diffHtml}</div>`;
       };
-      return `<div class="vs">
-        ${tile('a', 'A. 개인', '종합소득세', soloTotal, soloAfter, '대표자 활용 금액', true, '이상')}
-        ${tile('b', 'B. 법인', '급여만 (이익은 법인에)', bTotal, ceoNet, '대표자 활용 금액', false, '', corpRetain>0?`<div class="t-keep">+ 법인 보관 ${fk(corpRetain)}원<br>(대표 임의 사용 불가)</div>`:'')}
-        ${tile('c', 'C. 법인', `급여 + ${fullDiv?'전액 ':''}배당`, cTotal, cNet, '대표자 활용 금액', false, '', cRetain>0?`<div class="t-keep">+ 법인 보관 ${fk(cRetain)}원<br>(대표 임의 사용 불가)</div>`:`<div class="t-keep">법인 보관 0원 (전액 활용)</div>`)}
+      return `<div class="vs vs4">
+        ${tile('a', 0, soloTotal, soloAfter, true, '이상')}
+        ${tile('b', 1, bTotal, ceoNet, false, '', keepTxt(corpRetain))}
+        ${tile('c', 2, C.total, C.net, false, '', keepTxt(C.retain))}
+        ${tile('d', 3, D.total, D.net, false, '', keepTxt(D.retain))}
       </div>`;
     })()}
     ${(()=>{
-      const useNow = cNet - soloAfter;            // 다 꺼내 쓸 때: 법인(C) vs 개인(A)
-      const keepSave = soloTotal - bTotal;        // 급여만 받고 이익은 법인에 둘 때: 개인 대비 절감
-      const f = (n)=> Math.abs(n)>=100000000 ? (n/100000000).toFixed(2).replace(/\.?0+$/,'')+'억' : Math.round(n/10000).toLocaleString('ko-KR')+'만';
       const L = [];
-      if(keepSave>0 && bTotal<=Math.min(soloTotal,cTotal))
-        L.push(`<b>최적 구조: 법인 + 급여만 수령</b> → 대표는 급여만 받고 나머지 이익은 법인에 두면 법인세 ${(corpBr.rate*100)}% 구간으로 끝나 세금이 가장 적습니다 (개인 대비 <b class="red">${f(keepSave)}원</b> 절감). 법인 돈은 대표가 마음대로 쓸 수 없지만, 사업 재투자·운영자금으로 쓰기엔 가장 유리합니다.`);
-      else
-        L.push(`<b>최적 구조: ${soloTotal<=Math.min(bTotal,cTotal)?'개인사업자':'법인 + 배당'}</b> → 이 마진·급여 조건에서는 총부담이 가장 적습니다.`);
-      if(useNow>0) L.push(`<b>이익을 전부 꺼내 써야 한다면</b> → 배당까지 받아도 개인사업자보다 대표 손에 <b class="red">${f(useNow)}원</b> 더 남습니다. 다만 꺼내는 순간 종합과세·건보료로 <b class="red">${f(cTotal-bTotal)}원</b>이 추가됩니다.`);
-      else L.push(`<b>이익을 전부 꺼내 써야 한다면</b> → 개인사업자가 대표 손에 <b class="red">${f(-useNow)}원</b> 더 남습니다. 꺼내 쓸 돈이 많다면 법인 전환 실익이 적습니다.`);
-      if(div>20000000) L.push(`<b>꺼낼 때 팁</b> → 배당을 해마다 <b>2천만원 이하</b>로 나눠 받으면 15.4% 분리과세로 끝나고, 종합과세 합산·보수외 건보료가 붙지 않습니다.`);
+      const bestIdx = totals.indexOf(best);
+      if(bestIdx===1) L.push(`<b>최적 구조: 법인 + 급여만 수령</b> → 대표는 급여만 받고 나머지 이익은 법인에 두면 법인세 ${(corpBr.rate*100)}% 구간으로 끝나 세금이 가장 적습니다 (개인 대비 <b class="red">${fk(soloTotal-bTotal)}원</b> 절감). 법인 돈은 대표가 마음대로 쓸 수 없지만 재투자·운영자금으로 쓰기엔 가장 유리합니다.`);
+      else L.push(`<b>최적 구조: ${names[bestIdx]}</b> → 이 마진·급여 조건에서 총부담이 가장 적습니다.`);
+      if(C.div>0 && C.div<D.div) L.push(`<b>일부만 꺼내 쓴다면 (${fk(C.div)}원)</b> → 대표 활용 금액이 개인사업자보다 <b class="red">${fk(Math.abs(C.net-soloAfter))}원 ${C.net>=soloAfter?'많고':'적고'}</b>, 꺼내는 비용은 ${fk(C.total-bTotal)}원뿐입니다 (꺼낸 돈의 ${leftPct(C)}%가 손에 남음).${C.dv.mode==='sep'?' 2천만원 이하라 15.4% 분리과세로 끝나고 보수외 건보료도 없습니다.':''}`);
+      L.push(`<b>전부 꺼내 쓴다면 (${fk(D.div)}원)</b> → 대표 활용 금액이 개인사업자보다 <b class="red">${fk(Math.abs(D.net-soloAfter))}원 ${D.net>=soloAfter?'많지만':'적고'}</b>, 꺼내는 순간 종합과세·건보료로 <b class="red">${fk(D.total-bTotal)}원</b>이 추가됩니다 (꺼낸 돈의 ${leftPct(D)}%만 손에 남음).`);
+      if(D.div>FIN_THRESHOLD) L.push(`<b>꺼낼 때 팁</b> → 배당을 해마다 <b>2천만원 이하</b>로 나눠 받으면 15.4% 분리과세로 끝나고 종합과세 합산·보수외 건보료가 붙지 않습니다.`);
       return `<div class="verdict"><div class="v-title">💡 어떤 구조가 유리한가</div><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
     })()}
-    ${div>0?`<div class="pullcost"><b>법인 돈을 배당으로 꺼내는 비용</b> — 법인 보관 ${wonShort(Math.round(div))}원을 꺼내면 추가 세금·건보료 <b class="red">${won(cTotal-bTotal)}</b>이 붙고, 대표자 활용 금액은 <b>${won(cNet-ceoNet)}</b> 늘어납니다 (꺼낸 돈의 ${(div>0?(cNet-ceoNet)/div*100:0).toFixed(1)}%만 손에 남음).</div>`:''}
-    <div class="big" style="color:var(--teal)">${fullDiv?'전액 배당':'배당'} 시: ${verdict(diffC)}</div>
-    <div class="sumline"><span>배당 없이 급여만 받을 때 (이익은 법인에 남김)</span><span><b>${verdict(diffB)}</b></span></div>
-    <table class="cmp">
-      <tr><th style="text-align:left;">구분</th><th>A. 개인사업자</th><th>B. 법인<br><span style="font-weight:400;font-size:10.5px;">급여만 (이익은 법인에)</span></th><th>C. 법인<br><span style="font-weight:400;font-size:10.5px;">급여 + ${fullDiv?'전액 ':''}배당</span></th></tr>
-      <tr><td>마진</td><td>${won(margin)}</td><td>${won(margin)}</td><td>${won(margin)}</td></tr>
-      <tr><td>대표자 연봉 (손금)</td>${dash}<td>${won(salary)}</td><td>${won(salary)}</td></tr>
-      <tr class="sub"><td>근로소득공제 / 기본공제</td><td>— / −150만</td><td>−${won(sal.eid)} / −150만</td><td>동일</td></tr>
-      <tr><td>과세표준</td><td>${won(soloBase)}</td><td>법인 ${won(corpBase)}<br>근로 ${won(sal.base)}</td><td>법인 ${won(corpBase)}<br>${dv.mode==='comp'?`종합 ${won(dv.T)}`:`근로 ${won(sal.base)}`}</td></tr>
-      <tr><td>적용 한계세율</td><td>종소 ${(soloBr.rate*100)}%</td><td>법인 ${(corpBr.rate*100)}% · 근로 ${(salBr.rate*100)}%</td><td>법인 ${(corpBr.rate*100)}% · ${dv.mode==='comp'?`종합 ${(brInfo(dv.T,INCOME_BRACKETS).rate*100)}%`:`근로 ${(salBr.rate*100)}%`}</td></tr>
-      <tr class="sub"><td>산출 산식</td><td>${fmla(soloBase, INCOME_BRACKETS)}</td><td>법인: ${fmla(corpBase, rental?CORP_BRACKETS_RENTAL:CORP_BRACKETS)}<br>근로: ${fmla(sal.base, INCOME_BRACKETS)}</td><td>법인: 동일</td></tr>
-      <tr class="sub"><td>표준세액공제</td><td>−7만<br><span style="font-size:10.5px;">사업자 (성실사업자 12만)</span></td><td>−${wonShort(sal.std)}<br><span style="font-size:10.5px;">근로자 13만</span></td><td>−13만<br><span style="font-size:10.5px;">근로자 13만</span></td></tr>
-      <tr><td>법인 세후 이익 → 배당</td>${dash}<td class="dim">배당 없음</td><td>${won(div)}</td></tr>
-      ${cTaxRows}
-      <tr class="taxhead"><td colspan="4">세목별 세액 — 국세 / 지방세</td></tr>
-      <tr><td>종합소득세 <span class="tag">국세</span></td><td>${won(soloNational)}</td>${dash}${dash}</tr>
-      <tr><td>법인세 <span class="tag">국세</span>${rental?'<br><span style="font-size:10.5px;font-weight:400;">임대법인 20%~</span>':''}</td>${dash}<td>${won(corpNational)}</td><td>${won(corpNational)}</td></tr>
-      <tr><td>대표 소득세 <span class="tag">국세</span><br><span style="font-size:10.5px;font-weight:400;">B 근로소득세 · C ${dv.mode==='comp'?'종소세(근로+배당)':dv.mode==='sep'?'근로세+배당 원천14%':'근로소득세'}</span></td>${dash}<td>${won(sal.national)}</td><td>${won(cNational)}</td></tr>
-      <tr class="subtot"><td>국세 소계</td><td>${won(soloNational)}</td><td>${won(corpNational+sal.national)}</td><td>${won(corpNational+cNational)}</td></tr>
-      <tr><td>개인지방소득세 <span class="tag loc">지방</span></td><td>${won(soloNational*0.1)}</td><td>${won(sal.national*0.1)}</td><td>${won(cNational*0.1)}</td></tr>
-      <tr><td>법인지방소득세 <span class="tag loc">지방</span></td>${dash}<td>${won(corpNational*0.1)}</td><td>${won(corpNational*0.1)}</td></tr>
-      <tr class="subtot"><td>지방세 소계</td><td>${won(soloNational*0.1)}</td><td>${won((corpNational+sal.national)*0.1)}</td><td>${won((corpNational+cNational)*0.1)}</td></tr>
-      <tr class="subtot"><td><b>세금 합계</b> (국세+지방)</td><td><b>${won(soloTax)}</b></td><td><b>${won(corpTax+sal.total)}</b></td><td><b>${won(corpTax+dv.total)}</b></td></tr>
-      <tr><td>건강보험료+장기요양 (보수분)</td><td><span class="nw">${won(soloHI)}</span><span class="qual">이상</span><br><span style="font-size:10.5px;">지역 — 소득분만, 재산·자동차분 확인 불가</span></td><td>${won(ceoHI)}<br><span style="font-size:10.5px;">직장 — 보수 × 7.19% × 1.1314</span></td><td>${won(ceoHI)}</td></tr>
-      <tr><td>보수외소득 건보료 (배당 2천만 초과분)</td>${dash}${dash}<td>${divHI>0?`${won(divHI)}<br><span style="font-size:10.5px;">(${wonShort(div)} − 2천만) × 7.19% × 1.1314</span>`:`0원<br><span style="font-size:10.5px;">보수외소득 2천만 이하</span>`}</td></tr>
-      <tr class="total"><td>총 부담</td><td${w(soloTotal)}><span class="nw">${won(soloTotal)}</span><span class="qual">이상</span></td><td${w(bTotal)}>${won(bTotal)}</td><td${w(cTotal)}>${won(cTotal)}</td></tr>
-      <tr><td>실효부담률 (마진 대비)</td><td><span class="nw">${pct(soloTotal)}</span><span class="qual">이상</span></td><td>${pct(bTotal)}</td><td>${pct(cTotal)}</td></tr>
-      <tr class="subtot"><td><b>대표자 활용 금액</b><br><span style="font-size:10.5px;font-weight:400;">대표가 개인적으로 쓸 수 있는 돈</span></td><td><span class="nw"><b>${won(soloAfter)}</b></span><span class="qual">이하</span></td><td><b>${won(ceoNet)}</b><br><span style="font-size:10.5px;">급여 − 세금·건보</span></td><td><b>${won(cNet)}</b><br><span style="font-size:10.5px;">급여+배당 − 세금·건보</span></td></tr>
-      <tr><td>법인 보관금<br><span style="font-size:10.5px;font-weight:400;">대표 임의 사용 불가</span></td>${dash}<td>${won(corpRetain)}</td><td>${won(cRetain)}</td></tr>
-      ${div>0?`<tr><td>법인 돈 꺼내는 비용<br><span style="font-size:10.5px;font-weight:400;">B → C 추가 세금·건보</span></td>${dash}${dash}<td><b class="red">${won(cTotal-bTotal)}</b><br><span style="font-size:10.5px;">배당 ${wonShort(Math.round(div))} 중 ${(div>0?(cNet-ceoNet)/div*100:0).toFixed(1)}%만 손에 남음</span></td></tr>`:''}
-    </table>
+    <div class="sumline"><span>B. 급여만 (이익은 법인에)</span><span><b>개인 대비 <span class="red">${fk(Math.abs(soloTotal-bTotal))}원 ${soloTotal>=bTotal?'유리':'불리'}</span></b></span></div>
+    <div class="sumline"><span>C. 일부배당 (${fk(C.div)}원)</span><span><b>개인 대비 <span class="red">${fk(Math.abs(soloTotal-C.total))}원 ${soloTotal>=C.total?'유리':'불리'}</span></b></span></div>
+    <div class="sumline"><span>D. 전액배당 (${fk(D.div)}원)</span><span><b>개인 대비 <span class="red">${fk(Math.abs(soloTotal-D.total))}원 ${soloTotal>=D.total?'유리':'불리'}</span></b></span></div>
+    <div class="cmpwrap"><table class="cmp cmp5">
+      <tr><th style="text-align:left;">구분</th>${names.map((n,i)=>`<th>${n}<br><span style="font-weight:400;font-size:10.5px;">${subs[i]}</span></th>`).join('')}</tr>
+      <tr><td>마진</td><td>${won(margin)}</td><td>${won(margin)}</td><td>${won(margin)}</td><td>${won(margin)}</td></tr>
+      <tr><td>대표자 연봉 (손금)</td>${dash}<td>${won(salary)}</td><td>${won(salary)}</td><td>${won(salary)}</td></tr>
+      <tr class="sub"><td>근로소득공제 / 기본공제</td><td>— / −150만</td><td>−${won(sal.eid)} / −150만</td><td>동일</td><td>동일</td></tr>
+      <tr><td>과세표준</td><td>${won(soloBase)}</td><td>법인 ${won(corpBase)}<br>근로 ${won(sal.base)}</td>${[C,D].map(s=>`<td>법인 ${won(corpBase)}<br>${s.dv.mode==='comp'?`종합 ${won(s.dv.T)}`:`근로 ${won(sal.base)}`}</td>`).join('')}</tr>
+      <tr><td>적용 한계세율</td><td>종소 ${(soloBr.rate*100)}%</td><td>법인 ${(corpBr.rate*100)}% · 근로 ${(salBr.rate*100)}%</td>${[C,D].map(s=>`<td>법인 ${(corpBr.rate*100)}% · ${s.dv.mode==='comp'?`종합 ${(brInfo(s.dv.T,INCOME_BRACKETS).rate*100)}%`:`근로 ${(salBr.rate*100)}%`}</td>`).join('')}</tr>
+      <tr class="sub"><td>산출 산식</td><td>${fmla(soloBase, INCOME_BRACKETS)}</td><td>법인: ${fmla(corpBase, CB)}<br>근로: ${fmla(sal.base, INCOME_BRACKETS)}</td><td>법인: 동일</td><td>법인: 동일</td></tr>
+      <tr class="sub"><td>표준세액공제</td><td>−7만${sm('사업자 (성실사업자 12만)')}</td><td>−${wonShort(sal.std)}${sm('근로자 13만')}</td><td>−13만${sm('근로자')}</td><td>−13만${sm('근로자')}</td></tr>
+      <tr><td>법인 세후 이익 → 배당</td>${dash}<td class="dim">배당 없음</td><td>${won(C.div)}</td><td>${won(D.div)}</td></tr>
+      <tr class="sub"><td>배당 과세방식</td>${dash}${dash}<td>${modeTxt(C)}</td><td>${modeTxt(D)}</td></tr>
+      ${compRows}
+      <tr class="taxhead"><td colspan="5">세목별 세액 — 국세 / 지방세</td></tr>
+      <tr><td>종합소득세 <span class="tag">국세</span></td><td>${won(soloNational)}</td>${dash}${dash}${dash}</tr>
+      <tr><td>법인세 <span class="tag">국세</span>${rental?sm('임대법인 20%~'):''}</td>${dash}<td>${won(corpNational)}</td><td>${won(corpNational)}</td><td>${won(corpNational)}</td></tr>
+      <tr><td>대표 소득세 <span class="tag">국세</span></td>${dash}<td>${won(sal.national)}${sm('근로소득세')}</td><td>${won(C.nat)}${sm(ceoTaxNote(C))}</td><td>${won(D.nat)}${sm(ceoTaxNote(D))}</td></tr>
+      <tr class="subtot"><td>국세 소계</td><td>${won(soloNational)}</td><td>${won(corpNational+sal.national)}</td><td>${won(corpNational+C.nat)}</td><td>${won(corpNational+D.nat)}</td></tr>
+      <tr><td>개인지방소득세 <span class="tag loc">지방</span></td><td>${won(soloNational*0.1)}</td><td>${won(sal.national*0.1)}</td><td>${won(C.nat*0.1)}</td><td>${won(D.nat*0.1)}</td></tr>
+      <tr><td>법인지방소득세 <span class="tag loc">지방</span></td>${dash}<td>${won(corpNational*0.1)}</td><td>${won(corpNational*0.1)}</td><td>${won(corpNational*0.1)}</td></tr>
+      <tr class="subtot"><td>지방세 소계</td><td>${won(soloNational*0.1)}</td><td>${won((corpNational+sal.national)*0.1)}</td><td>${won((corpNational+C.nat)*0.1)}</td><td>${won((corpNational+D.nat)*0.1)}</td></tr>
+      <tr class="subtot"><td><b>세금 합계</b> (국세+지방)</td><td><b>${won(soloTax)}</b></td><td><b>${won(corpTax+sal.total)}</b></td><td><b>${won(corpTax+C.dv.total)}</b></td><td><b>${won(corpTax+D.dv.total)}</b></td></tr>
+      <tr><td>건강보험료+장기요양 (보수분)</td><td><span class="nw">${won(soloHI)}</span><span class="qual">이상</span>${sm('지역 — 소득분만, 재산·자동차분 확인 불가')}</td><td>${won(ceoHI)}${sm('직장 — 보수 × 7.19% × 1.1314')}</td><td>${won(ceoHI)}</td><td>${won(ceoHI)}</td></tr>
+      <tr><td>보수외소득 건보료 (배당 2천만 초과분)</td>${dash}${dash}<td>${hiCell(C)}</td><td>${hiCell(D)}</td></tr>
+      <tr class="total"><td>총 부담</td><td${w(soloTotal)}><span class="nw">${won(soloTotal)}</span><span class="qual">이상</span></td><td${w(bTotal)}>${won(bTotal)}</td><td${w(C.total)}>${won(C.total)}</td><td${w(D.total)}>${won(D.total)}</td></tr>
+      <tr><td>실효부담률 (마진 대비)</td><td><span class="nw">${pct(soloTotal)}</span><span class="qual">이상</span></td><td>${pct(bTotal)}</td><td>${pct(C.total)}</td><td>${pct(D.total)}</td></tr>
+      <tr class="subtot"><td><b>대표자 활용 금액</b>${sm('대표가 개인적으로 쓸 수 있는 돈')}</td><td><span class="nw"><b>${won(soloAfter)}</b></span><span class="qual">이하</span></td><td><b>${won(ceoNet)}</b>${sm('급여 − 세금·건보')}</td><td><b>${won(C.net)}</b>${sm('급여+배당 − 세금·건보')}</td><td><b>${won(D.net)}</b>${sm('급여+배당 − 세금·건보')}</td></tr>
+      <tr><td>법인 보관금${sm('대표 임의 사용 불가')}</td>${dash}<td>${won(corpRetain)}</td><td>${won(C.retain)}</td><td>${won(D.retain)}</td></tr>
+      <tr><td>법인 돈 꺼내는 비용${sm('B 대비 추가 세금·건보')}</td>${dash}${dash}<td><b class="red">${won(C.total-bTotal)}</b>${sm(`꺼낸 돈의 ${leftPct(C)}% 손에 남음`)}</td><td><b class="red">${won(D.total-bTotal)}</b>${sm(`꺼낸 돈의 ${leftPct(D)}% 손에 남음`)}</td></tr>
+    </table></div>
     ${overpay?'<div class="note" style="color:var(--warn)">⚠ 연봉이 마진을 초과 — 법인은 결손(과표 0) 처리했으나, 과다보수는 부당행위계산 부인(법인세법 §52) 리스크 검토 필요.</div>':''}
-    <div class="note"><b>C열 배당 과세</b>: 금융소득(이자+배당) 2천만원 이하는 14%(지방 포함 15.4%) 원천징수로 분리과세 종결(소득세법 §14③). 2천만원 초과 시 근로소득과 합산 종합과세 — 2천만 초과분에 배당가산액 10% 가산(§17③, 2024.1.1 이후 지급분; 2027 지급분 11% 개정안 있음), 산출세액은 일반산출과 비교산출 중 큰 금액(§62), 배당세액공제는 가산액과 (산출−비교산출) 중 작은 금액(§56). 다른 이자·배당소득이 있으면 2천만 판정에 합산되므로 결과가 달라집니다. 고배당 상장법인 분리과세 특례는 비상장 법인에 해당 없음.</div>
+    <div class="note"><b>C·D 배당 과세</b>: 금융소득(이자+배당) 2천만원 이하는 14%(지방 포함 15.4%) 원천징수로 분리과세 종결(소득세법 §14③). 2천만원 초과 시 근로소득과 합산 종합과세 — 2천만 초과분에 배당가산액 10% 가산(§17③, 2024.1.1 이후 지급분; 2027 지급분 11% 개정안 있음), 산출세액은 일반산출과 비교산출 중 큰 금액(§62), 배당세액공제는 가산액과 (산출−비교산출) 중 작은 금액(§56). 다른 이자·배당소득이 있으면 2천만 판정에 합산되므로 결과가 달라집니다.</div>
     <div class="note"><b>보수외소득 건보료</b>: 직장가입자의 이자·배당소득 합계가 1천만원을 초과하면 전액 보수외소득에 포함되고, 보수외소득 합계가 2천만원을 초과하면 초과분 × 7.19%(본인 전액 부담) + 장기요양 13.14%가 부과됩니다(국민건강보험법 §71①, 시행령 §41). 배당받은 해의 다음 해 11월부터 1년간 부과. 배당가산액 포함 여부는 공단 산정 기준 확인 필요(여기서는 배당 총수입 기준).</div>
     <div class="note">한계세율 = 과세표준이 속한 구간의 세율, 세액 = 과표 × 한계세율 − 누진공제. <b>국민연금은 연령·가입이력에 따라 달라 제외</b>. 개인사업자 건보는 지역가입자 소득분만 반영한 최소치(재산·자동차분 확인 불가 → 실제 부담은 더 큼). 법인 대표 직장 건보는 본인+회사분 합계(회사분 손금 효과 미반영). 배당은 이익잉여금·상법상 배당가능이익 범위 내에서만 가능하며 법인 운영자금·차입금 상환 수요는 미반영. 개인 소득공제·감면, 성실신고확인비용, 노란우산공제 미반영.</div>
   `;
