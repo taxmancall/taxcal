@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- taxcal v2.1 (2026-11-30) — 개인vs법인 표: 줄 간격·세로 정렬 통일 / v2.0 개인vs법인 표: 금액 줄바꿈 방지("이상/이하" 분리), 항목명 열 폭 고정 / v1.9 개인vs법인: 비교 카드 배지를 "개인 대비 ○원 유리/불리"로 표현 / v1.8 개인vs법인: 표준세액공제 반영(사업자 7만·근로자 13만, 소득세법 §59의4⑨) / v1.7 개인vs법인: 세목별 국세·지방소득세 분리 표시, 개인 종소세에 본인 기본공제 150만 반영(법인 측과 동일 조건) / v1.6 개인vs법인: 결과 상단 3안 비교 카드(총부담·실수령·개인 대비 차액, 최저부담 강조) / v1.5 개인vs법인 결과 PDF 저장 버튼, 전 탭 맨위로 가기 버튼 / v1.4 개인vs법인 C열: 배당 종합과세를 종소세 확정신고로 표시(원천징수 기납부·5월 추가납부) / v1.3 개인vs법인: 유보금 전액 배당 시나리오(분리/종합과세·비교과세·Gross-up 10%·배당세액공제) + 보수외소득 2천만 초과 건보료 / v1.2 (2026-10-30) — 증여세 탭: 재산 유형(현금/주택/상가) 선택 시 취득세 합산 총 부담 표시 / v1.1 부담부증여 주택·상가 구분 -->
+<!-- taxcal v2.2 (2026-11-30) — 개인vs법인 카드: 유리/불리 금액 붉은색 강조 / v2.1 개인vs법인 표: 줄 간격·세로 정렬 통일 / v2.0 개인vs법인 표: 금액 줄바꿈 방지("이상/이하" 분리), 항목명 열 폭 고정 / v1.9 개인vs법인: 비교 카드 배지를 "개인 대비 ○원 유리/불리"로 표현 / v1.8 개인vs법인: 표준세액공제 반영(사업자 7만·근로자 13만, 소득세법 §59의4⑨) / v1.7 개인vs법인: 세목별 국세·지방소득세 분리 표시, 개인 종소세에 본인 기본공제 150만 반영(법인 측과 동일 조건) / v1.6 개인vs법인: 결과 상단 3안 비교 카드(총부담·실수령·개인 대비 차액, 최저부담 강조) / v1.5 개인vs법인 결과 PDF 저장 버튼, 전 탭 맨위로 가기 버튼 / v1.4 개인vs법인 C열: 배당 종합과세를 종소세 확정신고로 표시(원천징수 기납부·5월 추가납부) / v1.3 개인vs법인: 유보금 전액 배당 시나리오(분리/종합과세·비교과세·Gross-up 10%·배당세액공제) + 보수외소득 2천만 초과 건보료 / v1.2 (2026-10-30) — 증여세 탭: 재산 유형(현금/주택/상가) 선택 시 취득세 합산 총 부담 표시 / v1.1 부담부증여 주택·상가 구분 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -131,6 +131,9 @@
   .vs .tile.best .bar{ background:rgba(255,255,255,.25); }
   .vs .tile.best .bar i{ background:#fff; }
   .vs .tile.best .t-diff{ background:rgba(255,255,255,.2); }
+  .vs .tile .t-diff .red{ color:#d32f2f; font-weight:900; }
+  .vs .tile.best .t-diff{ background:#fff; color:var(--navy) !important; }
+  .vs .tile.best .t-diff .red{ color:#d32f2f !important; }
   .vs .tile.best::before{ content:'최저 부담'; position:absolute; top:-10px; left:50%; transform:translateX(-50%);
     background:var(--navy); color:#fff; font-size:10.5px; font-weight:800; padding:2px 9px; border-radius:999px; white-space:nowrap; }
   @media (max-width:480px){ .vs{ gap:6px; } .vs .tile{ padding:12px 6px; } .vs .tile .t-big{ font-size:15px; } .vs .tile .t-net{ font-size:11px; } }
@@ -1377,7 +1380,7 @@ function renderCompare(){
       const tile = (name, sub, total, net, netLab, isBase, suffix)=>{
         const d = total - soloTotal;
         const diffHtml = isBase ? '<span class="t-diff base">비교 기준</span>'
-          : (d===0 ? '<span class="t-diff base">개인과 동일</span>' : `<span class="t-diff ${d>0?'worse':''}">개인 대비 ${fk(Math.abs(d))}원 ${d<0?'유리':'불리'}</span>`);
+          : (d===0 ? '<span class="t-diff base">개인과 동일</span>' : `<span class="t-diff ${d>0?'worse':''}">개인 대비 <b class="red">${fk(Math.abs(d))}원 ${d<0?'유리':'불리'}</b></span>`);
         return `<div class="tile${total===best?' best':''}">
           <div class="t-name">${name}</div><div class="t-sub">${sub}</div>
           <div class="t-lab">총 부담</div><div class="t-big">${fk(total)}원${suffix?`<span style="font-size:11px;"> ${suffix}</span>`:''}</div>
