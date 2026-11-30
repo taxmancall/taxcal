@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- taxcal v2.0 (2026-11-30) — 개인vs법인 표: 금액 줄바꿈 방지("이상/이하" 분리), 항목명 열 폭 고정 / v1.9 개인vs법인: 비교 카드 배지를 "개인 대비 ○원 유리/불리"로 표현 / v1.8 개인vs법인: 표준세액공제 반영(사업자 7만·근로자 13만, 소득세법 §59의4⑨) / v1.7 개인vs법인: 세목별 국세·지방소득세 분리 표시, 개인 종소세에 본인 기본공제 150만 반영(법인 측과 동일 조건) / v1.6 개인vs법인: 결과 상단 3안 비교 카드(총부담·실수령·개인 대비 차액, 최저부담 강조) / v1.5 개인vs법인 결과 PDF 저장 버튼, 전 탭 맨위로 가기 버튼 / v1.4 개인vs법인 C열: 배당 종합과세를 종소세 확정신고로 표시(원천징수 기납부·5월 추가납부) / v1.3 개인vs법인: 유보금 전액 배당 시나리오(분리/종합과세·비교과세·Gross-up 10%·배당세액공제) + 보수외소득 2천만 초과 건보료 / v1.2 (2026-10-30) — 증여세 탭: 재산 유형(현금/주택/상가) 선택 시 취득세 합산 총 부담 표시 / v1.1 부담부증여 주택·상가 구분 -->
+<!-- taxcal v2.1 (2026-11-30) — 개인vs법인 표: 줄 간격·세로 정렬 통일 / v2.0 개인vs법인 표: 금액 줄바꿈 방지("이상/이하" 분리), 항목명 열 폭 고정 / v1.9 개인vs법인: 비교 카드 배지를 "개인 대비 ○원 유리/불리"로 표현 / v1.8 개인vs법인: 표준세액공제 반영(사업자 7만·근로자 13만, 소득세법 §59의4⑨) / v1.7 개인vs법인: 세목별 국세·지방소득세 분리 표시, 개인 종소세에 본인 기본공제 150만 반영(법인 측과 동일 조건) / v1.6 개인vs법인: 결과 상단 3안 비교 카드(총부담·실수령·개인 대비 차액, 최저부담 강조) / v1.5 개인vs법인 결과 PDF 저장 버튼, 전 탭 맨위로 가기 버튼 / v1.4 개인vs법인 C열: 배당 종합과세를 종소세 확정신고로 표시(원천징수 기납부·5월 추가납부) / v1.3 개인vs법인: 유보금 전액 배당 시나리오(분리/종합과세·비교과세·Gross-up 10%·배당세액공제) + 보수외소득 2천만 초과 건보료 / v1.2 (2026-10-30) — 증여세 탭: 재산 유형(현금/주택/상가) 선택 시 취득세 합산 총 부담 표시 / v1.1 부담부증여 주택·상가 구분 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -101,6 +101,11 @@
   table.rt td:first-child{ text-align:left; color:var(--sub); }
   table.rt tr:last-child td{ border-bottom:none; }
   .ratebox .rt-note{ font-size:11px; color:var(--sub); padding:8px 14px 12px; line-height:1.5; }
+  .cmp th, .cmp td{ vertical-align:middle; line-height:1.45; padding:8px 8px; }
+  .cmp tr.sub td{ padding:6px 8px; line-height:1.4; }
+  .cmp td span[style*="font-size:10.5px"]{ display:inline-block; line-height:1.35; margin-top:1px; }
+  .cmp .qual{ line-height:1.2; margin-top:1px; }
+  .cmp tr.total td{ line-height:1.3; }
   .cmp .nw{ white-space:nowrap; }
   .cmp .qual{ display:block; font-size:10.5px; font-weight:700; color:var(--warn); }
   .cmp td:first-child{ width:30%; word-break:keep-all; }
