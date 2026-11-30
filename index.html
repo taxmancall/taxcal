@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- taxcal v1.6 (2026-11-30) — 개인vs법인: 결과 상단 3안 비교 카드(총부담·실수령·개인 대비 차액, 최저부담 강조) / v1.5 개인vs법인 결과 PDF 저장 버튼, 전 탭 맨위로 가기 버튼 / v1.4 개인vs법인 C열: 배당 종합과세를 종소세 확정신고로 표시(원천징수 기납부·5월 추가납부) / v1.3 개인vs법인: 유보금 전액 배당 시나리오(분리/종합과세·비교과세·Gross-up 10%·배당세액공제) + 보수외소득 2천만 초과 건보료 / v1.2 (2026-10-30) — 증여세 탭: 재산 유형(현금/주택/상가) 선택 시 취득세 합산 총 부담 표시 / v1.1 부담부증여 주택·상가 구분 -->
+<!-- taxcal v1.7 (2026-11-30) — 개인vs법인: 세목별 국세·지방소득세 분리 표시, 개인 종소세에 본인 기본공제 150만 반영(법인 측과 동일 조건) / v1.6 개인vs법인: 결과 상단 3안 비교 카드(총부담·실수령·개인 대비 차액, 최저부담 강조) / v1.5 개인vs법인 결과 PDF 저장 버튼, 전 탭 맨위로 가기 버튼 / v1.4 개인vs법인 C열: 배당 종합과세를 종소세 확정신고로 표시(원천징수 기납부·5월 추가납부) / v1.3 개인vs법인: 유보금 전액 배당 시나리오(분리/종합과세·비교과세·Gross-up 10%·배당세액공제) + 보수외소득 2천만 초과 건보료 / v1.2 (2026-10-30) — 증여세 탭: 재산 유형(현금/주택/상가) 선택 시 취득세 합산 총 부담 표시 / v1.1 부담부증여 주택·상가 구분 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -101,6 +101,10 @@
   table.rt td:first-child{ text-align:left; color:var(--sub); }
   table.rt tr:last-child td{ border-bottom:none; }
   .ratebox .rt-note{ font-size:11px; color:var(--sub); padding:8px 14px 12px; line-height:1.5; }
+  .cmp tr.taxhead td{ background:var(--navy); color:#fff !important; font-size:11.5px; font-weight:700; text-align:left !important; padding:6px 8px; }
+  .cmp tr.subtot td{ background:#f4f7f6; font-weight:700; color:var(--ink); }
+  .cmp .tag{ display:inline-block; font-size:10px; font-weight:700; padding:1px 6px; border-radius:6px; background:#e3ebf5; color:#2b4a7a; vertical-align:1px; }
+  .cmp .tag.loc{ background:#f6ead9; color:#8a5a12; }
   .vs{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0 14px; }
   .vs .tile{ background:#fff; border:2px solid var(--line); border-radius:14px; padding:12px 10px; text-align:center; position:relative; }
   .vs .tile .t-name{ font-size:12.5px; font-weight:800; color:var(--navy); }
@@ -1281,7 +1285,8 @@ function renderCompare(){
   const divRaw = document.getElementById('x_div').value.replace(/[^0-9]/g,'');
 
   // A. 개인사업자
-  const soloNational = calcProgressive(margin, INCOME_BRACKETS);
+  const soloBase = Math.max(margin - 1500000, 0);              // 본인 기본공제 150만 (B·C 근로소득과 동일 조건)
+  const soloNational = calcProgressive(soloBase, INCOME_BRACKETS);
   const soloTax = soloNational*1.1;
   const soloHI = margin*HI_RATE*(1+LTC_RATIO);   // 지역가입자 소득분 (재산분 미반영)
   const soloTotal = soloTax + soloHI;
@@ -1299,6 +1304,7 @@ function renderCompare(){
   const div = divRaw==='' ? corpRetain : Math.min(Number(divRaw), corpRetain);
   const dv = calcSalaryPlusDividend(salary, div);
   const divHI = calcOtherIncomeHI(div);
+  const cNational = dv.mode==='comp' ? dv.national : dv.mode==='sep' ? sal.national + dv.wh : sal.national;
   const cTotal = corpTax + dv.total + ceoHI + divHI;
   const cNet = salary + div - dv.total - ceoHI - divHI;     // 대표 실수령 (급여+배당)
   const cRetain = corpRetain - div;
@@ -1320,7 +1326,7 @@ function renderCompare(){
     const b = brInfo(base, brackets);
     return `${wonShort(Math.round(base))} × ${(b.rate*100).toLocaleString('ko-KR')}%${b.deduct?` − ${won(b.deduct)}`:''}`;
   };
-  const soloBr = brInfo(margin, INCOME_BRACKETS);
+  const soloBr = brInfo(soloBase, INCOME_BRACKETS);
   const corpBr = brInfo(corpBase, rental?CORP_BRACKETS_RENTAL:CORP_BRACKETS);
   const salBr = brInfo(sal.base, INCOME_BRACKETS);
   const fullDiv = Math.round(cRetain)===0;
@@ -1376,15 +1382,21 @@ function renderCompare(){
       <tr><th style="text-align:left;">구분</th><th>A. 개인사업자</th><th>B. 법인<br><span style="font-weight:400;font-size:10.5px;">급여 + 유보</span></th><th>C. 법인<br><span style="font-weight:400;font-size:10.5px;">급여 + ${fullDiv?'전액 ':''}배당</span></th></tr>
       <tr><td>마진</td><td>${won(margin)}</td><td>${won(margin)}</td><td>${won(margin)}</td></tr>
       <tr><td>대표자 연봉 (손금)</td>${dash}<td>${won(salary)}</td><td>${won(salary)}</td></tr>
-      <tr class="sub"><td>근로소득공제 / 기본공제</td>${dash}<td>−${won(sal.eid)} / −150만</td><td>동일</td></tr>
-      <tr><td>과세표준</td><td>${won(margin)}</td><td>법인 ${won(corpBase)}<br>근로 ${won(sal.base)}</td><td>법인 ${won(corpBase)}<br>${dv.mode==='comp'?`종합 ${won(dv.T)}`:`근로 ${won(sal.base)}`}</td></tr>
+      <tr class="sub"><td>근로소득공제 / 기본공제</td><td>— / −150만</td><td>−${won(sal.eid)} / −150만</td><td>동일</td></tr>
+      <tr><td>과세표준</td><td>${won(soloBase)}</td><td>법인 ${won(corpBase)}<br>근로 ${won(sal.base)}</td><td>법인 ${won(corpBase)}<br>${dv.mode==='comp'?`종합 ${won(dv.T)}`:`근로 ${won(sal.base)}`}</td></tr>
       <tr><td>적용 한계세율</td><td>종소 ${(soloBr.rate*100)}%</td><td>법인 ${(corpBr.rate*100)}% · 근로 ${(salBr.rate*100)}%</td><td>법인 ${(corpBr.rate*100)}% · ${dv.mode==='comp'?`종합 ${(brInfo(dv.T,INCOME_BRACKETS).rate*100)}%`:`근로 ${(salBr.rate*100)}%`}</td></tr>
-      <tr class="sub"><td>산출 산식</td><td>${fmla(margin, INCOME_BRACKETS)}</td><td>법인: ${fmla(corpBase, rental?CORP_BRACKETS_RENTAL:CORP_BRACKETS)}<br>근로: ${fmla(sal.base, INCOME_BRACKETS)}</td><td>법인: 동일</td></tr>
-      <tr><td>종합소득세+지방</td><td>${won(soloTax)}</td>${dash}${dash}</tr>
-      <tr><td>법인세+지방 ${rental?'<br>(임대법인 20%~)':''}</td>${dash}<td>${won(corpTax)}</td><td>${won(corpTax)}</td></tr>
+      <tr class="sub"><td>산출 산식</td><td>${fmla(soloBase, INCOME_BRACKETS)}</td><td>법인: ${fmla(corpBase, rental?CORP_BRACKETS_RENTAL:CORP_BRACKETS)}<br>근로: ${fmla(sal.base, INCOME_BRACKETS)}</td><td>법인: 동일</td></tr>
       <tr><td>법인 세후 이익 → 배당</td>${dash}<td class="dim">배당 없음</td><td>${won(div)}</td></tr>
       ${cTaxRows}
-      <tr><td>대표 소득세+지방<br><span style="font-size:10.5px;font-weight:400;">C: 배당 2천만 초과 시 종소세</span></td>${dash}<td>${won(sal.total)}<br><span style="font-size:10.5px;">근로소득세</span></td><td>${cTaxCell}</td></tr>
+      <tr class="taxhead"><td colspan="4">세목별 세액 — 국세 / 지방세</td></tr>
+      <tr><td>종합소득세 <span class="tag">국세</span></td><td>${won(soloNational)}</td>${dash}${dash}</tr>
+      <tr><td>법인세 <span class="tag">국세</span>${rental?'<br><span style="font-size:10.5px;font-weight:400;">임대법인 20%~</span>':''}</td>${dash}<td>${won(corpNational)}</td><td>${won(corpNational)}</td></tr>
+      <tr><td>대표 소득세 <span class="tag">국세</span><br><span style="font-size:10.5px;font-weight:400;">B 근로소득세 · C ${dv.mode==='comp'?'종소세(근로+배당)':dv.mode==='sep'?'근로세+배당 원천14%':'근로소득세'}</span></td>${dash}<td>${won(sal.national)}</td><td>${won(cNational)}</td></tr>
+      <tr class="subtot"><td>국세 소계</td><td>${won(soloNational)}</td><td>${won(corpNational+sal.national)}</td><td>${won(corpNational+cNational)}</td></tr>
+      <tr><td>개인지방소득세 <span class="tag loc">지방</span></td><td>${won(soloNational*0.1)}</td><td>${won(sal.national*0.1)}</td><td>${won(cNational*0.1)}</td></tr>
+      <tr><td>법인지방소득세 <span class="tag loc">지방</span></td>${dash}<td>${won(corpNational*0.1)}</td><td>${won(corpNational*0.1)}</td></tr>
+      <tr class="subtot"><td>지방세 소계</td><td>${won(soloNational*0.1)}</td><td>${won((corpNational+sal.national)*0.1)}</td><td>${won((corpNational+cNational)*0.1)}</td></tr>
+      <tr class="subtot"><td><b>세금 합계</b> (국세+지방)</td><td><b>${won(soloTax)}</b></td><td><b>${won(corpTax+sal.total)}</b></td><td><b>${won(corpTax+dv.total)}</b></td></tr>
       <tr><td>건강보험료+장기요양 (보수분)</td><td>${won(soloHI)} <b style="color:var(--warn)">이상</b><br><span style="font-size:10.5px;">지역 — 소득분만, 재산·자동차분 확인 불가</span></td><td>${won(ceoHI)}<br><span style="font-size:10.5px;">직장 — 보수 × 7.19% × 1.1314</span></td><td>${won(ceoHI)}</td></tr>
       <tr><td>보수외소득 건보료 (배당 2천만 초과분)</td>${dash}${dash}<td>${divHI>0?`${won(divHI)}<br><span style="font-size:10.5px;">(${wonShort(div)} − 2천만) × 7.19% × 1.1314</span>`:`0원<br><span style="font-size:10.5px;">보수외소득 2천만 이하</span>`}</td></tr>
       <tr class="total"><td>총 부담</td><td${w(soloTotal)}>${won(soloTotal)} 이상</td><td${w(bTotal)}>${won(bTotal)}</td><td${w(cTotal)}>${won(cTotal)}</td></tr>
